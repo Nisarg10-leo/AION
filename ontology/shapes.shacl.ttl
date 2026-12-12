@@ -1,0 +1,12 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix aion: <https://aion.example/ontology#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+aion:ChainLinkShape a sh:NodeShape ; sh:targetClass aion:ChainLink ;
+  sh:property [ sh:path aion:vulnerabilityId ; sh:minCount 1 ; sh:datatype xsd:string ] ;
+  sh:property [ sh:path aion:serviceId ; sh:minCount 1 ; sh:datatype xsd:string ] ;
+  sh:property [ sh:path aion:admissionStatus ; sh:hasValue "QUARANTINED" ] .
+aion:CompoundLinkShape a sh:NodeShape ; sh:targetClass aion:CompoundLink ;
+  sh:property [ sh:path aion:sourceCVE ; sh:minCount 1 ; sh:datatype xsd:string ] ;
+  sh:property [ sh:path aion:targetCVE ; sh:minCount 1 ; sh:datatype xsd:string ] ;
+  sh:property [ sh:path aion:serviceId ; sh:minCount 1 ; sh:datatype xsd:string ] ;
+  sh:property [ sh:path aion:admissionStatus ; sh:hasValue "QUARANTINED" ] .

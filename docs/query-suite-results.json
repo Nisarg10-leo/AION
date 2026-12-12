@@ -1,0 +1,337 @@
+{
+  "Q01 create_dependency": [
+    {
+      "applicationId": "app:payments-api",
+      "packageId": "pkg:pkg:npm/example-lib",
+      "claimId": "claim:demo:workbench-dependency",
+      "revisionId": "rev:demo:workbench-dependency:1"
+    }
+  ],
+  "Q02 vulnerabilities_for_package": [
+    {
+      "package": "npm/example-lib",
+      "affectedVersion": "1.2.0",
+      "vulnerabilityId": "CVE-2099-0001",
+      "evidenceIds": [
+        "evidence:synthetic:advisory-vendor"
+      ]
+    }
+  ],
+  "Q03 affected_package_versions": [
+    {
+      "vulnerabilityId": "CVE-2099-0001",
+      "package": "npm/example-lib",
+      "version": "1.2.0",
+      "purl": "pkg:npm/example-lib@1.2.0",
+      "evidenceIds": [
+        "evidence:synthetic:advisory-vendor"
+      ]
+    },
+    {
+      "vulnerabilityId": "CVE-2099-0001",
+      "package": "npm/transitive-helper",
+      "version": "4.0.0",
+      "purl": "pkg:npm/transitive-helper@4.0.0",
+      "evidenceIds": [
+        "evidence:synthetic:advisory-vendor"
+      ]
+    }
+  ],
+  "Q04 applications_for_vulnerability": [
+    {
+      "applicationId": "app:payments-api",
+      "application": "payments-api",
+      "package": "npm/example-lib",
+      "affectedVersion": "1.2.0",
+      "vulnerabilityId": "CVE-2099-0001",
+      "evidenceIds": [
+        "evidence:synthetic:dependency-1",
+        "evidence:synthetic:advisory-vendor"
+      ]
+    }
+  ],
+  "Q05 transitive_dependency_paths": [
+    {
+      "vulnerabilityId": "CVE-2099-0001",
+      "package": "npm/example-lib",
+      "affectedVersion": "1.2.0",
+      "path": [
+        "payments-api",
+        "example-lib",
+        "1.2.0",
+        "CVE-2099-0001"
+      ],
+      "evidenceIds": [
+        "evidence:synthetic:advisory-vendor",
+        "evidence:synthetic:dependency-1"
+      ]
+    },
+    {
+      "vulnerabilityId": "CVE-2099-0001",
+      "package": "npm/transitive-helper",
+      "affectedVersion": "4.0.0",
+      "path": [
+        "payments-api",
+        "example-lib",
+        "transitive-helper",
+        "4.0.0",
+        "CVE-2099-0001"
+      ],
+      "evidenceIds": [
+        "evidence:synthetic:advisory-vendor",
+        "evidence:synthetic:dependency-1"
+      ]
+    }
+  ],
+  "Q06 advisories_for_vulnerability": [
+    {
+      "advisoryId": "advisory:synthetic:registry-1",
+      "vulnerabilityId": "CVE-2099-0001",
+      "publishedAt": "2026-01-12T00:00:00.000000000+00:00",
+      "modifiedAt": "2026-01-12T00:00:00.000000000+00:00"
+    },
+    {
+      "advisoryId": "advisory:synthetic:vendor-1",
+      "vulnerabilityId": "CVE-2099-0001",
+      "publishedAt": "2026-01-10T00:00:00.000000000+00:00",
+      "modifiedAt": "2026-01-11T00:00:00.000000000+00:00"
+    }
+  ],
+  "Q07 reporting_sources": [
+    {
+      "advisoryId": "advisory:synthetic:registry-1",
+      "sourceId": "source:synthetic:registry",
+      "source": "Synthetic Package Registry",
+      "affectedRange": "<1.2.0",
+      "evidenceIds": [
+        "evidence:synthetic:advisory-registry"
+      ]
+    },
+    {
+      "advisoryId": "advisory:synthetic:vendor-1",
+      "sourceId": "source:synthetic:vendor",
+      "source": "Synthetic Vendor Feed",
+      "affectedRange": "<=1.2.0",
+      "evidenceIds": [
+        "evidence:synthetic:advisory-vendor"
+      ]
+    }
+  ],
+  "Q08 conflicting_affected_ranges": [
+    {
+      "vulnerabilityId": "CVE-2099-0001",
+      "package": "npm/example-lib",
+      "source1": "Synthetic Package Registry",
+      "range1": "<1.2.0",
+      "evidence1": [
+        "evidence:synthetic:advisory-registry"
+      ],
+      "source2": "Synthetic Vendor Feed",
+      "range2": "<=1.2.0",
+      "evidence2": [
+        "evidence:synthetic:advisory-vendor"
+      ]
+    }
+  ],
+  "Q09 historical_claim_revisions": [
+    {
+      "claimId": "claim:demo:vulnerability-affects-version",
+      "revisionId": "rev:demo:vulnerability-affects-version:1",
+      "predicate": "AFFECTS",
+      "status": "accepted",
+      "recordedSequence": 1,
+      "recordedAt": "2026-01-10T00:05:01.000000000+00:00",
+      "affectedRange": "<=1.2.0",
+      "sourceIds": [
+        "source:synthetic:vendor"
+      ],
+      "evidence": [
+        {
+          "recordId": "vendor-1",
+          "sourceId": "source:synthetic:vendor",
+          "snapshotId": "snapshot:demo:1",
+          "retrievedAt": "2026-01-11T00:05:00.000000000+00:00",
+          "publishedAt": "2026-01-10T00:00:00.000000000+00:00",
+          "modifiedAt": "2026-01-11T00:00:00.000000000+00:00",
+          "observedAt": "2026-01-10T00:00:00.000000000+00:00",
+          "id": "evidence:synthetic:advisory-vendor"
+        }
+      ]
+    },
+    {
+      "claimId": "claim:demo:vulnerability-affects-version",
+      "revisionId": "rev:demo:vulnerability-affects-version:2",
+      "predicate": "AFFECTS",
+      "status": "withdrawn",
+      "recordedSequence": 3,
+      "recordedAt": "2026-01-13T00:05:01.000000000+00:00",
+      "affectedRange": "<=1.2.0",
+      "sourceIds": [
+        "source:synthetic:vendor"
+      ],
+      "evidence": [
+        {
+          "recordId": "vendor-1",
+          "sourceId": "source:synthetic:vendor",
+          "snapshotId": "snapshot:demo:1",
+          "retrievedAt": "2026-01-11T00:05:00.000000000+00:00",
+          "publishedAt": "2026-01-10T00:00:00.000000000+00:00",
+          "modifiedAt": "2026-01-11T00:00:00.000000000+00:00",
+          "observedAt": "2026-01-10T00:00:00.000000000+00:00",
+          "id": "evidence:synthetic:advisory-vendor"
+        }
+      ]
+    }
+  ],
+  "Q10 upgrade_candidates": [
+    {
+      "applicationId": "app:payments-api",
+      "package": "npm/example-lib",
+      "affectedVersion": "1.2.0",
+      "candidateVersion": "1.3.0",
+      "candidatePurl": "pkg:npm/example-lib@1.3.0",
+      "qualification": "unverified_candidate"
+    }
+  ],
+  "temporal_check_cutoff_1": [
+    {
+      "claimId": "claim:demo:vulnerability-affects-version",
+      "revisionId": "rev:demo:vulnerability-affects-version:1",
+      "predicate": "AFFECTS",
+      "status": "accepted",
+      "recordedSequence": 1,
+      "recordedAt": "2026-01-10T00:05:01.000000000+00:00",
+      "affectedRange": "<=1.2.0",
+      "sourceIds": [
+        "source:synthetic:vendor"
+      ],
+      "evidence": [
+        {
+          "recordId": "vendor-1",
+          "sourceId": "source:synthetic:vendor",
+          "snapshotId": "snapshot:demo:1",
+          "retrievedAt": "2026-01-11T00:05:00.000000000+00:00",
+          "publishedAt": "2026-01-10T00:00:00.000000000+00:00",
+          "modifiedAt": "2026-01-11T00:00:00.000000000+00:00",
+          "observedAt": "2026-01-10T00:00:00.000000000+00:00",
+          "id": "evidence:synthetic:advisory-vendor"
+        }
+      ]
+    }
+  ],
+  "auxiliary_queries": {
+    "entity_by_id": [
+      {
+        "id": "vuln:synthetic:CVE-2099-0001",
+        "labels": [
+          "Entity",
+          "Vulnerability"
+        ],
+        "properties": {
+          "cveId": "CVE-2099-0001",
+          "id": "vuln:synthetic:CVE-2099-0001",
+          "title": "Synthetic demonstration issue"
+        }
+      }
+    ],
+    "claims_for_entity_at_context": [
+      {
+        "claimId": "claim:demo:registry-affected-range",
+        "revisionId": "rev:demo:registry-affected-range:1",
+        "predicate": "AFFECTS",
+        "objectValue": null,
+        "status": "accepted",
+        "validFrom": "2026-01-01T00:00:00.000000000+00:00",
+        "validTo": null,
+        "validityUnknown": false,
+        "evidence": [
+          {
+            "recordId": "registry-1",
+            "sourceId": "source:synthetic:registry",
+            "snapshotId": "snapshot:demo:1",
+            "retrievedAt": "2026-01-12T00:05:00.000000000+00:00",
+            "sourceObservedAt": "2026-01-12T00:00:00.000000000+00:00",
+            "id": "evidence:synthetic:advisory-registry",
+            "sourceModifiedAt": "2026-01-12T00:00:00.000000000+00:00",
+            "sourcePublishedAt": "2026-01-12T00:00:00.000000000+00:00"
+          }
+        ]
+      },
+      {
+        "claimId": "claim:demo:vulnerability-affects-version",
+        "revisionId": "rev:demo:vulnerability-affects-version:1",
+        "predicate": "AFFECTS",
+        "objectValue": null,
+        "status": "accepted",
+        "validFrom": "2026-01-01T00:00:00.000000000+00:00",
+        "validTo": null,
+        "validityUnknown": false,
+        "evidence": [
+          {
+            "recordId": "vendor-1",
+            "sourceId": "source:synthetic:vendor",
+            "snapshotId": "snapshot:demo:1",
+            "retrievedAt": "2026-01-11T00:05:00.000000000+00:00",
+            "sourceObservedAt": "2026-01-10T00:00:00.000000000+00:00",
+            "id": "evidence:synthetic:advisory-vendor",
+            "sourceModifiedAt": "2026-01-11T00:00:00.000000000+00:00",
+            "sourcePublishedAt": "2026-01-10T00:00:00.000000000+00:00"
+          }
+        ]
+      },
+      {
+        "claimId": "claim:demo:vulnerability-affects-version",
+        "revisionId": "rev:demo:vulnerability-affects-version:2",
+        "predicate": "AFFECTS",
+        "objectValue": null,
+        "status": "withdrawn",
+        "validFrom": "2026-01-01T00:00:00.000000000+00:00",
+        "validTo": null,
+        "validityUnknown": false,
+        "evidence": [
+          {
+            "recordId": "vendor-1",
+            "sourceId": "source:synthetic:vendor",
+            "snapshotId": "snapshot:demo:1",
+            "retrievedAt": "2026-01-11T00:05:00.000000000+00:00",
+            "sourceObservedAt": "2026-01-10T00:00:00.000000000+00:00",
+            "id": "evidence:synthetic:advisory-vendor",
+            "sourceModifiedAt": "2026-01-11T00:00:00.000000000+00:00",
+            "sourcePublishedAt": "2026-01-10T00:00:00.000000000+00:00"
+          }
+        ]
+      }
+    ],
+    "multi_hop_supported_paths": [
+      {
+        "vulnerabilityId": "CVE-2099-0001",
+        "package": "npm/example-lib",
+        "affectedVersion": "1.2.0",
+        "path": [
+          "payments-api",
+          "example-lib",
+          "1.2.0",
+          "CVE-2099-0001"
+        ],
+        "evidenceIds": [
+          "evidence:synthetic:advisory-vendor"
+        ]
+      },
+      {
+        "vulnerabilityId": "CVE-2099-0001",
+        "package": "npm/transitive-helper",
+        "affectedVersion": "4.0.0",
+        "path": [
+          "payments-api",
+          "example-lib",
+          "transitive-helper",
+          "4.0.0",
+          "CVE-2099-0001"
+        ],
+        "evidenceIds": [
+          "evidence:synthetic:advisory-vendor"
+        ]
+      }
+    ]
+  }
+}

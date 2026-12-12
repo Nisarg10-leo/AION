@@ -1,0 +1,147 @@
+@prefix aion: <https://aion.example/ontology#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://aion.example/ontology> a owl:Ontology ;
+  rdfs:label "AION VERITAS security knowledge ontology" ;
+  owl:versionInfo "1.1" .
+
+# Layer identifiers
+aion:ThreatIntelligence a owl:Class ; rdfs:label "Vulnerability & Threat Intelligence (D001)" .
+aion:NeuroSymbolicChaining a owl:Class ; rdfs:label "Neuro-Symbolic Chaining" .
+aion:Provenance a owl:Class ; rdfs:label "Provenance & Evidence (MNEMOSYNE)" .
+aion:SupplyChainTopology a owl:Class ; rdfs:label "Supply Chain & Multi-Hop Topology" .
+aion:DecisionAssurance a owl:Class ; rdfs:label "Decision Assurance, PREVENT & Counterfactuals (VERITAS + D003)" .
+
+# Layer 1: vulnerabilities and versioned threat intelligence
+aion:SecurityAdvisory a owl:Class ; rdfs:label "Security advisory" .
+aion:AdvisoryRevision a owl:Class ; rdfs:label "Advisory revision" .
+aion:Vulnerability a owl:Class ; rdfs:label "Vulnerability" .
+aion:AffectedRange a owl:Class ; rdfs:label "Affected range" .
+aion:RangeEvent a owl:Class ; rdfs:label "Affected range event" .
+aion:Weakness a owl:Class ; rdfs:label "Weakness (CWE)" .
+aion:AttackTechnique a owl:Class ; rdfs:label "Attack technique" .
+aion:TechniqueRevision a owl:Class ; rdfs:label "Technique revision" .
+aion:ExplicitTechniqueAssociation a owl:Class ; rdfs:label "Explicit technique association" .
+
+# Layer 2: LLM-proposed links remain candidates until deterministic verification
+aion:Trigger a owl:Class ; rdfs:label "Trigger precondition" .
+aion:Impact a owl:Class ; rdfs:label "Impact postcondition" .
+aion:ChainLink a owl:Class ; rdfs:label "Proposed or verified chain link" .
+
+# Layer 3: provenance
+aion:Source a owl:Class ; rdfs:label "Source" .
+aion:SourceSnapshot a owl:Class ; rdfs:label "Source snapshot" .
+aion:SourceRecord a owl:Class ; rdfs:label "Source record" .
+aion:Evidence a owl:Class ; rdfs:label "Evidence" .
+aion:Claim a owl:Class ; rdfs:label "Claim" .
+
+# Layer 4: software supply chain, deployments, and reachable assets
+aion:SoftwareRepository a owl:Class ; rdfs:label "Software repository" .
+aion:DependencyOccurrence a owl:Class ; rdfs:label "Dependency occurrence" .
+aion:PackageVersion a owl:Class ; rdfs:label "Package version" .
+aion:Package a owl:Class ; rdfs:label "Package" .
+aion:Deployment a owl:Class ; rdfs:label "Deployment" .
+aion:Service a owl:Class ; rdfs:label "Service" .
+aion:IAMRole a owl:Class ; rdfs:label "IAM role" .
+aion:BusinessAsset a owl:Class ; rdfs:label "Business asset" .
+aion:SecurityControl a owl:Class ; rdfs:label "Security control" .
+
+# Layer 5: decision assurance and counterfactual analysis
+aion:ExposureAssessment a owl:Class ; rdfs:label "Exposure assessment" .
+aion:ApplicabilityStatement a owl:Class ; rdfs:label "Applicability statement" .
+aion:ControlEffectivenessEvidence a owl:Class ; rdfs:label "Control effectiveness evidence" .
+aion:RiskAcceptanceDecision a owl:Class ; rdfs:label "Risk acceptance decision" .
+aion:DecisionAssumption a owl:Class ; rdfs:label "Decision assumption" .
+aion:EvidenceRequirement a owl:Class ; rdfs:label "Evidence requirement" .
+aion:RemediationOption a owl:Class ; rdfs:label "Remediation option" .
+aion:CounterfactualScenario a owl:Class ; rdfs:label "Counterfactual scenario" .
+aion:BusinessConstraint a owl:Class ; rdfs:label "Business constraint" .
+
+# Data properties
+aion:status a owl:DatatypeProperty .
+aion:supersedes a owl:DatatypeProperty .
+aion:rangeType a owl:DatatypeProperty .
+aion:kind a owl:DatatypeProperty .
+aion:version a owl:DatatypeProperty .
+aion:ordinal a owl:DatatypeProperty ; rdfs:range xsd:integer .
+aion:revoked a owl:DatatypeProperty ; rdfs:range xsd:boolean .
+aion:deprecated a owl:DatatypeProperty ; rdfs:range xsd:boolean .
+aion:proposedBy a owl:DatatypeProperty .
+aion:ontologyVerified a owl:DatatypeProperty ; rdfs:range xsd:boolean .
+aion:dependencyType a owl:DatatypeProperty .
+aion:versionText a owl:DatatypeProperty .
+aion:internetFacing a owl:DatatypeProperty ; rdfs:range xsd:boolean .
+aion:assetCriticality a owl:DatatypeProperty .
+aion:verdict a owl:DatatypeProperty .
+aion:sourceFamily a owl:DatatypeProperty .
+aion:method a owl:DatatypeProperty .
+aion:owner a owl:DatatypeProperty .
+aion:reviewBy a owl:DatatypeProperty .
+aion:policy a owl:DatatypeProperty .
+aion:pins a owl:DatatypeProperty .
+aion:minSourceFamilies a owl:DatatypeProperty ; rdfs:range xsd:integer .
+aion:maxAgeDays a owl:DatatypeProperty ; rdfs:range xsd:integer .
+aion:effect a owl:DatatypeProperty .
+aion:config a owl:DatatypeProperty .
+
+# Layer 1 relations
+aion:revisionOfAdvisory a owl:ObjectProperty ; rdfs:domain aion:AdvisoryRevision ; rdfs:range aion:SecurityAdvisory .
+aion:revisionSupersedesRevision a owl:ObjectProperty ; rdfs:domain aion:AdvisoryRevision ; rdfs:range aion:AdvisoryRevision .
+aion:advisoryDescribesVulnerability a owl:ObjectProperty ; rdfs:domain aion:SecurityAdvisory ; rdfs:range aion:Vulnerability .
+aion:advisoryDefinesAffectedRange a owl:ObjectProperty ; rdfs:domain aion:AdvisoryRevision ; rdfs:range aion:AffectedRange .
+aion:affectedRangeHasEvent a owl:ObjectProperty ; rdfs:domain aion:AffectedRange ; rdfs:range aion:RangeEvent .
+aion:vulnerabilityHasWeakness a owl:ObjectProperty ; rdfs:domain aion:Vulnerability ; rdfs:range aion:Weakness .
+aion:revisionOfTechnique a owl:ObjectProperty ; rdfs:domain aion:TechniqueRevision ; rdfs:range aion:AttackTechnique .
+aion:referencesVulnerability a owl:ObjectProperty ; rdfs:domain aion:ExplicitTechniqueAssociation ; rdfs:range aion:Vulnerability .
+aion:referencesTechnique a owl:ObjectProperty ; rdfs:domain aion:ExplicitTechniqueAssociation ; rdfs:range aion:AttackTechnique .
+
+# Layer 2 relations
+aion:linkSourceImpact a owl:ObjectProperty ; rdfs:domain aion:ChainLink ; rdfs:range aion:Impact .
+aion:linkTargetTrigger a owl:ObjectProperty ; rdfs:domain aion:ChainLink ; rdfs:range aion:Trigger .
+
+# Layer 3 relations
+aion:claimSupportedByEvidence a owl:ObjectProperty ; rdfs:domain aion:Claim ; rdfs:range aion:Evidence .
+aion:evidenceDerivedFromSourceRecord a owl:ObjectProperty ; rdfs:domain aion:Evidence ; rdfs:range aion:SourceRecord .
+aion:sourceRecordBelongsToSnapshot a owl:ObjectProperty ; rdfs:domain aion:SourceRecord ; rdfs:range aion:SourceSnapshot .
+aion:snapshotOfSource a owl:ObjectProperty ; rdfs:domain aion:SourceSnapshot ; rdfs:range aion:Source .
+
+# Layer 4 relations
+aion:repositoryHasDependency a owl:ObjectProperty ; rdfs:domain aion:SoftwareRepository ; rdfs:range aion:DependencyOccurrence .
+aion:dependencyHasChildOccurrence a owl:ObjectProperty ; rdfs:domain aion:DependencyOccurrence ; rdfs:range aion:DependencyOccurrence .
+aion:dependencyResolvesToVersion a owl:ObjectProperty ; rdfs:domain aion:DependencyOccurrence ; rdfs:range aion:PackageVersion .
+aion:versionOfPackage a owl:ObjectProperty ; rdfs:domain aion:PackageVersion ; rdfs:range aion:Package .
+aion:deploymentUsesRepository a owl:ObjectProperty ; rdfs:domain aion:Deployment ; rdfs:range aion:SoftwareRepository .
+aion:deploymentHostsService a owl:ObjectProperty ; rdfs:domain aion:Deployment ; rdfs:range aion:Service .
+aion:deploymentHasResolvedVersion a owl:ObjectProperty ; rdfs:domain aion:Deployment ; rdfs:range aion:PackageVersion .
+aion:serviceCanReach a owl:ObjectProperty ; rdfs:domain aion:Service ; rdfs:range aion:Service .
+aion:serviceAssumesRole a owl:ObjectProperty ; rdfs:domain aion:Service ; rdfs:range aion:IAMRole .
+aion:roleHasAccessTo a owl:ObjectProperty ; rdfs:domain aion:IAMRole ; rdfs:range aion:BusinessAsset .
+aion:serviceSupportsAsset a owl:ObjectProperty ; rdfs:domain aion:Service ; rdfs:range aion:BusinessAsset .
+
+# Cross-layer relations
+aion:vulnerabilityHasTrigger a owl:ObjectProperty ; rdfs:domain aion:Vulnerability ; rdfs:range aion:Trigger .
+aion:vulnerabilityHasImpact a owl:ObjectProperty ; rdfs:domain aion:Vulnerability ; rdfs:range aion:Impact .
+aion:rangeMatchesVersion a owl:ObjectProperty ; rdfs:domain aion:AffectedRange ; rdfs:range aion:PackageVersion .
+aion:affectedRangeTargetsPackage a owl:ObjectProperty ; rdfs:domain aion:AffectedRange ; rdfs:range aion:Package .
+aion:vulnerabilityAffectsVersion a owl:ObjectProperty ; rdfs:domain aion:Vulnerability ; rdfs:range aion:PackageVersion .
+
+# Layer 5 relations
+aion:statementForAssessment a owl:ObjectProperty ; rdfs:domain aion:ApplicabilityStatement ; rdfs:range aion:ExposureAssessment .
+aion:attestationForExposure a owl:ObjectProperty ; rdfs:domain aion:ControlEffectivenessEvidence ; rdfs:range aion:ExposureAssessment .
+aion:attestationAddressesAssumption a owl:ObjectProperty ; rdfs:domain aion:ControlEffectivenessEvidence ; rdfs:range aion:DecisionAssumption .
+aion:decisionForAssessment a owl:ObjectProperty ; rdfs:domain aion:RiskAcceptanceDecision ; rdfs:range aion:ExposureAssessment .
+aion:decisionRequiresAssumption a owl:ObjectProperty ; rdfs:domain aion:RiskAcceptanceDecision ; rdfs:range aion:DecisionAssumption .
+aion:assumptionEvidenceRequirement a owl:ObjectProperty ; rdfs:domain aion:DecisionAssumption ; rdfs:range aion:EvidenceRequirement .
+aion:optionAddresses a owl:ObjectProperty ; rdfs:domain aion:RemediationOption ; rdfs:range aion:ExposureAssessment .
+aion:optionRestoresAssumption a owl:ObjectProperty ; rdfs:domain aion:RemediationOption ; rdfs:range aion:DecisionAssumption .
+aion:evaluates a owl:ObjectProperty ; rdfs:domain aion:CounterfactualScenario ; rdfs:range aion:RemediationOption .
+aion:respects a owl:ObjectProperty ; rdfs:domain aion:RemediationOption ; rdfs:range aion:BusinessConstraint .
+aion:assessmentDeployment a owl:ObjectProperty ; rdfs:domain aion:ExposureAssessment ; rdfs:range aion:Deployment .
+aion:assessmentVulnerability a owl:ObjectProperty ; rdfs:domain aion:ExposureAssessment ; rdfs:range aion:Vulnerability .
+aion:assessmentAsset a owl:ObjectProperty ; rdfs:domain aion:ExposureAssessment ; rdfs:range aion:BusinessAsset .
+aion:attestationControl a owl:ObjectProperty ; rdfs:domain aion:ControlEffectivenessEvidence ; rdfs:range aion:SecurityControl .
+aion:assumptionControl a owl:ObjectProperty ; rdfs:domain aion:DecisionAssumption ; rdfs:range aion:SecurityControl .
+aion:assumptionAlternativeControl a owl:ObjectProperty ; rdfs:domain aion:DecisionAssumption ; rdfs:range aion:SecurityControl .

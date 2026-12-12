@@ -1,0 +1,8 @@
+neo4j==6.4.1
+jsonschema==4.10.3
+fastapi>=0.115
+uvicorn>=0.30
+pyshacl>=0.30
+PyYAML>=6.0
+cvss>=3.4
+python-dotenv>=1.0

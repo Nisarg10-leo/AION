@@ -1,0 +1,102 @@
+flowchart TB
+  subgraph L1["1. Vulnerability & Threat Intelligence (D001)"]
+    direction LR
+    ADV["SecurityAdvisory"]
+    REV["AdvisoryRevision<br/>(status, supersedes)"]
+    VULN["Vulnerability"]
+    RNG["AffectedRange<br/>(rangeType)"]
+    EVT["RangeEvent<br/>(kind, version, ordinal)"]
+    WEAK["Weakness (CWE)"]
+    TECH["AttackTechnique"]
+    TREV["TechniqueRevision<br/>(revoked, deprecated)"]
+    TASS["ExplicitTechniqueAssociation"]
+    REV -->|revisionOfAdvisory| ADV
+    REV -.->|revisionSupersedesRevision| REV
+    ADV -->|advisoryDescribesVulnerability| VULN
+    REV -->|advisoryDefinesAffectedRange| RNG
+    RNG -->|affectedRangeHasEvent| EVT
+    VULN -->|vulnerabilityHasWeakness| WEAK
+    TREV -->|revisionOfTechnique| TECH
+    TASS -->|referencesVulnerability| VULN
+    TASS -->|referencesTechnique| TECH
+  end
+  subgraph L2["2. Neuro-Symbolic Chaining (Additive v1.1)"]
+    direction LR
+    TRIG["Trigger<br/>(precondition)"]
+    IMP["Impact<br/>(postcondition)"]
+    LINK["ChainLink<br/>(proposedBy: llm,<br/>ontologyVerified: bool)"]
+    LINK -->|linkSourceImpact| IMP
+    LINK -->|linkTargetTrigger| TRIG
+  end
+  subgraph L3["3. Provenance & Evidence (MNEMOSYNE)"]
+    direction LR
+    SRC["Source"]
+    SNAP["SourceSnapshot"]
+    SREC["SourceRecord"]
+    EVID["Evidence"]
+    CLM["Claim"]
+    CLM -->|claimSupportedByEvidence| EVID
+    EVID -->|evidenceDerivedFromSourceRecord| SREC
+    SREC -->|sourceRecordBelongsToSnapshot| SNAP
+    SNAP -->|snapshotOfSource| SRC
+  end
+  subgraph L4["4. Supply Chain & Multi-Hop Topology"]
+    direction LR
+    REPO["SoftwareRepository"]
+    DEP["DependencyOccurrence<br/>(direct / transitive)"]
+    PV["PackageVersion<br/>(versionText)"]
+    PKG["Package<br/>(ecosystem, name)"]
+    DEPL["Deployment"]
+    SVC["Service<br/>(internetFacing)"]
+    IAM["IAMRole (v1.1)"]
+    ASSET["BusinessAsset<br/>(assetCriticality)"]
+    CTRL["SecurityControl"]
+    REPO -->|repositoryHasDependency| DEP
+    DEP -.->|dependencyHasChildOccurrence| DEP
+    DEP -->|dependencyResolvesToVersion| PV
+    PV -->|versionOfPackage| PKG
+    DEPL -->|deploymentUsesRepository| REPO
+    DEPL -->|deploymentHostsService| SVC
+    DEPL -->|deploymentHasResolvedVersion| PV
+    SVC -->|serviceCanReach: v1.1| SVC
+    SVC -->|serviceAssumesRole: v1.1| IAM
+    IAM -->|roleHasAccessTo: v1.1| ASSET
+    SVC -->|serviceSupportsAsset| ASSET
+  end
+  subgraph L5["5. Decision Assurance, PREVENT & Counterfactuals (VERITAS + D003)"]
+    direction LR
+    EXP["ExposureAssessment<br/>(config, prerequisite)"]
+    APP["ApplicabilityStatement<br/>(verdict, sourceFamily)"]
+    CEV["ControlEffectivenessEvidence<br/>(verdict, method, sourceFamily)"]
+    RAD["RiskAcceptanceDecision<br/>(owner, reviewBy, policy, pins)"]
+    ASM["DecisionAssumption<br/>(PREVENT Guardrail Source)"]
+    REQ["EvidenceRequirement<br/>(minSourceFamilies, maxAgeDays)"]
+    REM["RemediationOption<br/>(effect, config)"]
+    CF["CounterfactualScenario"]
+    CON["BusinessConstraint"]
+    APP -->|statementForAssessment| EXP
+    CEV -->|attestationForExposure| EXP
+    CEV -->|attestationAddressesAssumption| ASM
+    RAD -->|decisionForAssessment| EXP
+    RAD -->|decisionRequiresAssumption| ASM
+    ASM -->|assumptionEvidenceRequirement| REQ
+    REM -->|optionAddresses| EXP
+    REM -.->|optionRestoresAssumption| ASM
+    CF -.->|evaluates| REM
+    REM -.->|respects| CON
+  end
+  VULN -->|vulnerabilityHasTrigger| TRIG
+  VULN -->|vulnerabilityHasImpact| IMP
+  RNG -->|rangeMatchesVersion| PV
+  RNG -->|affectedRangeTargetsPackage| PKG
+  VULN -.->|vulnerabilityAffectsVersion: SYNAPSE output| PV
+  EXP -->|assessmentDeployment| DEPL
+  EXP -->|assessmentVulnerability| VULN
+  EXP -->|assessmentAsset| ASSET
+  CEV -->|attestationControl| CTRL
+  ASM -->|assumptionControl / alternative| CTRL
+  style L1 fill:#1e1b4b,stroke:#818cf8,color:#f8fafc
+  style L2 fill:#2e1065,stroke:#c084fc,color:#f8fafc
+  style L3 fill:#271a0c,stroke:#f59e0b,color:#f8fafc
+  style L4 fill:#0f172a,stroke:#38bdf8,color:#f8fafc
+  style L5 fill:#06281e,stroke:#10b981,color:#f8fafc

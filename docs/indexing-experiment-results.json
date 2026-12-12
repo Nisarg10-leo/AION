@@ -1,0 +1,130 @@
+{
+  "query": "MATCH (p:PackageProbe {normalizedName: $normalizedName}) RETURN p.id AS id",
+  "fixture_size": 5000,
+  "pre_index_absent": true,
+  "fixture_size_note": "Synthetic plan comparison; single-run latency is not a benchmark.",
+  "before_index": {
+    "rows": [
+      {
+        "id": "index-probe:4200"
+      }
+    ],
+    "available_ms": 25,
+    "plan": {
+      "operator": "ProduceResults@neo4j",
+      "details": "id",
+      "children": [
+        {
+          "operator": "Projection@neo4j",
+          "details": "p.id AS id",
+          "children": [
+            {
+              "operator": "Filter@neo4j",
+              "details": "p.normalizedName = $normalizedName",
+              "children": [
+                {
+                  "operator": "NodeByLabelScan@neo4j",
+                  "details": "p:PackageProbe",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "profile": {
+      "operator": "ProduceResults@neo4j",
+      "rows": 1,
+      "db_hits": 0,
+      "page_cache_hits": 0,
+      "page_cache_misses": 0,
+      "details": "id",
+      "children": [
+        {
+          "operator": "Projection@neo4j",
+          "rows": 1,
+          "db_hits": 1,
+          "page_cache_hits": 0,
+          "page_cache_misses": 0,
+          "details": "p.id AS id",
+          "children": [
+            {
+              "operator": "Filter@neo4j",
+              "rows": 1,
+              "db_hits": 5000,
+              "page_cache_hits": 0,
+              "page_cache_misses": 0,
+              "details": "p.normalizedName = $normalizedName",
+              "children": [
+                {
+                  "operator": "NodeByLabelScan@neo4j",
+                  "rows": 5000,
+                  "db_hits": 5001,
+                  "page_cache_hits": 0,
+                  "page_cache_misses": 0,
+                  "details": "p:PackageProbe",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "after_index": {
+    "rows": [
+      {
+        "id": "index-probe:4200"
+      }
+    ],
+    "available_ms": 6,
+    "plan": {
+      "operator": "ProduceResults@neo4j",
+      "details": "id",
+      "children": [
+        {
+          "operator": "Projection@neo4j",
+          "details": "p.id AS id",
+          "children": [
+            {
+              "operator": "NodeIndexSeek@neo4j",
+              "details": "RANGE INDEX p:PackageProbe(normalizedName) WHERE normalizedName = $normalizedName",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    "profile": {
+      "operator": "ProduceResults@neo4j",
+      "rows": 1,
+      "db_hits": 0,
+      "page_cache_hits": 0,
+      "page_cache_misses": 0,
+      "details": "id",
+      "children": [
+        {
+          "operator": "Projection@neo4j",
+          "rows": 1,
+          "db_hits": 1,
+          "page_cache_hits": 0,
+          "page_cache_misses": 0,
+          "details": "p.id AS id",
+          "children": [
+            {
+              "operator": "NodeIndexSeek@neo4j",
+              "rows": 1,
+              "db_hits": 2,
+              "page_cache_hits": 0,
+              "page_cache_misses": 0,
+              "details": "RANGE INDEX p:PackageProbe(normalizedName) WHERE normalizedName = $normalizedName",
+              "children": []
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "verification_version": "person3-requirements/v1",
+  "created_at_utc": "2026-12-12T10:00:33.091416+00:00",
+  "python": "3.14.3",
+  "neo4j": {
+    "name": "Neo4j Kernel",
+    "versions": [
+      "5.26.35"
+    ],
+    "edition": "community"
+  },
+  "checks": {
+    "scoped_node_key_uniqueness": true,
+    "workload_scope_id_indexes": true,
+    "all_three_scopes_loaded": true,
+    "exposure_query_returns_modeled_status": true,
+    "assessment_evidence_traversal_returns_citations": true,
+    "evidence_dependency_finds_decisions": true,
+    "historical_and_current_decision_states": true,
+    "profile_captured_for_each_api": true,
+    "official_eight_workloads_160_samples_and_profiles": true
+  },
+  "passed": 9,
+  "check_count": 9,
+  "all_passed": true,
+  "scope_node_counts": [
+    {
+      "scope_name": "prevent-5",
+      "scope": "e145d6971946a8e88dada7d604308db48347f68557498dafb529e5c3b9a8a9d5",
+      "nodes": 806
+    },
+    {
+      "scope_name": "veritas-2",
+      "scope": "668f35a9182848036c3a820bd00b02d71eca8b99f759642a89d089f115006a23",
+      "nodes": 751
+    },
+    {
+      "scope_name": "veritas-3",
+      "scope": "01c84c67f6c54a4027005fe7c081abc3683ea31802c75169a4e481a83c856736",
+      "nodes": 777
+    }
+  ],
+  "method": {
+    "warmups_per_query": 3,
+    "iterations_per_query": 20,
+    "samples": 80,
+    "single_client": true,
+    "profiles_per_query": 4
+  },
+  "projection_refresh": {
+    "mode": "rebuild immutable scope from accepted Core ledger and add it with the validated loader",
+    "automatic_event_subscription": false
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "suite": "AION VERITAS repository workflow",
+  "checks_passed": 9,
+  "checks_failed": 0,
+  "checks": [
+    "github_url",
+    "host_validation",
+    "compose_topology",
+    "ui_route",
+    "repository_load",
+    "sbom_findings",
+    "gate_admission",
+    "compound_score",
+    "reset"
+  ],
+  "external_network_calls": false,
+  "note": "The fixture tests parsing, topology, SHACL admission, and heuristic scoring. Actual repository ingestion and OSV lookup were separately smoke-tested against psf/requests."
+}
